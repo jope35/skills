@@ -28,57 +28,60 @@ confirmation costs one word.
 The whole session, from trigger to mastery. Read this once, then work the phases
 below in order.
 
-```dot
-digraph socratic_tutor_session {
-    "Trigger: user asks to be taught, quizzed, or drilled" [shape=ellipse];
-    "One-off question?" [shape=diamond];
-    "Answer normally, no tutoring" [shape=box];
-    "Intent clear: quick answer or full session?" [shape=diamond];
-    "Intake: grill on topic and final goal (target 4/5 or 5/5)" [shape=box];
-    "Scan current context for prior research" [shape=box];
-    "Prior research found?" [shape=diamond];
-    "Web research: background, prerequisites, misconceptions" [shape=box];
-    "Enough context to start?" [shape=diamond];
-    "Ask one targeted question or run one more research pass" [shape=box];
-    "Diagnostic: 3-5 probing questions, easy to hard" [shape=box];
-    "Show skill map (levels 0-5), propose where to start" [shape=box];
-    "Teaching loop: one question at a time per subskill" [shape=box];
-    "Spaced review of earlier subskills, without warning" [shape=box];
-    "Every subskill at target level?" [shape=diamond];
-    "Final mixed assessment" [shape=box];
-    "Assessment passed?" [shape=diamond];
-    "Back to the teaching loop" [shape=box];
-    "Session complete: final map and weakest areas" [shape=doublecircle];
+```mermaid
+flowchart TD
+    trigger(["Trigger: user asks to be taught, quizzed, or drilled"])
+    oneoff{"One-off question?"}
+    answer["Answer normally, no tutoring"]
+    intent{"Intent clear: quick answer or full session?"}
+    intake["Intake: grill on topic and final goal (target 4/5 or 5/5)"]
+    scan["Scan current context for prior research"]
+    prior{"Prior research found?"}
+    research["Web research: background, prerequisites, misconceptions"]
+    enough{"Enough context to start?"}
+    ask["Ask one targeted question or run one more research pass"]
+    diagnostic["Diagnostic: 3-5 probing questions, easy to hard"]
+    showmap["Show skill map (levels 0-5), propose where to start"]
+    loop["Teaching loop: one question at a time per subskill"]
+    review["Spaced review of earlier subskills, without warning"]
+    alltarget{"Every subskill at target level?"}
+    assess["Final mixed assessment"]
+    passed{"Assessment passed?"}
+    back["Back to the teaching loop"]
+    done(("Session complete: final map and weakest areas"))
 
-    "Trigger: user asks to be taught, quizzed, or drilled" -> "One-off question?";
-    "One-off question?" -> "Answer normally, no tutoring" [label="yes"];
-    "One-off question?" -> "Intent clear: quick answer or full session?" [label="no or ambiguous"];
-    "Intent clear: quick answer or full session?" -> "Answer normally, no tutoring" [label="quick answer"];
-    "Intent clear: quick answer or full session?" -> "Intake: grill on topic and final goal (target 4/5 or 5/5)" [label="full session"];
-    "Intake: grill on topic and final goal (target 4/5 or 5/5)" -> "Scan current context for prior research";
-    "Scan current context for prior research" -> "Prior research found?";
-    "Prior research found?" -> "Enough context to start?" [label="yes"];
-    "Prior research found?" -> "Web research: background, prerequisites, misconceptions" [label="no"];
-    "Web research: background, prerequisites, misconceptions" -> "Enough context to start?";
-    "Enough context to start?" -> "Ask one targeted question or run one more research pass" [label="no"];
-    "Ask one targeted question or run one more research pass" -> "Enough context to start?";
-    "Enough context to start?" -> "Diagnostic: 3-5 probing questions, easy to hard" [label="yes"];
-    "Diagnostic: 3-5 probing questions, easy to hard" -> "Show skill map (levels 0-5), propose where to start";
-    "Show skill map (levels 0-5), propose where to start" -> "Teaching loop: one question at a time per subskill";
-    "Teaching loop: one question at a time per subskill" -> "Spaced review of earlier subskills, without warning";
-    "Spaced review of earlier subskills, without warning" -> "Every subskill at target level?";
-    "Every subskill at target level?" -> "Teaching loop: one question at a time per subskill" [label="no"];
-    "Every subskill at target level?" -> "Final mixed assessment" [label="yes"];
-    "Final mixed assessment" -> "Assessment passed?";
-    "Assessment passed?" -> "Back to the teaching loop" [label="no"];
-    "Back to the teaching loop" -> "Teaching loop: one question at a time per subskill";
-    "Assessment passed?" -> "Session complete: final map and weakest areas" [label="yes"];
-}
+    trigger --> oneoff
+    oneoff -->|yes| answer
+    oneoff -->|"no or ambiguous"| intent
+    intent -->|"quick answer"| answer
+    intent -->|"full session"| intake
+    intake --> scan
+    scan --> prior
+    prior -->|yes| enough
+    prior -->|no| research
+    research --> enough
+    enough -->|no| ask
+    ask --> enough
+    enough -->|yes| diagnostic
+    diagnostic --> showmap
+    showmap --> loop
+    loop --> review
+    review --> alltarget
+    alltarget -->|no| loop
+    alltarget -->|yes| assess
+    assess --> passed
+    passed -->|no| back
+    back --> loop
+    passed -->|yes| done
 ```
 
-For machines, the same lifecycle as a formal state machine lives in
-[socratic-tutor.tla](./socratic-tutor.tla). It models the phases, the transitions,
-the level rules, and the readiness gate. Check it with TLC when available.
+This flowchart is also the machine-readable reference for the session lifecycle:
+agents can parse the Mermaid directly to recover the phases, transitions, and
+gates. Note that the level rules (levels rise only on demonstrated performance,
+fall on failed spaced review, and level 5 requires an edge case) and the four
+readiness-gate criteria are not in the diagram; they remain in the prose
+sections below ("Evaluation rules — be strict" and
+"0.4 Readiness gate: is there enough context to start?").
 
 ## Phase 0: intake and context
 
@@ -151,11 +154,11 @@ Track each subskill at levels 0-5:
 Render the map as a plain-text table after every level change, and whenever the
 user asks for progress:
 
-    Topic: <topic>                          overall: ######.... 58%
+    Topic: <topic>                          overall: ██████░░░░ 58%
     -----------------------------------------------------------------
-    subskill A            [########..]  4/5  * independent
-    subskill B            [######....]  3/5  <- current focus
-    subskill C            [##........]  1/5
+    subskill A            [████████░░]  4/5  * independent
+    subskill B            [██████░░░░]  3/5  <- current focus
+    subskill C            [██░░░░░░░░]  1/5
     -----------------------------------------------------------------
 
 Use solid/light block characters (U+2588 / U+2591) for the bars when rendering.
@@ -211,10 +214,3 @@ back to the loop.
 - "resume from:" — followed by a saved state block; restore it and continue where it
   left off
 
-## Machine-readable specification
-
-[socratic-tutor.tla](./socratic-tutor.tla) holds the TLA+ model of this session:
-the phases and their transitions, the level rules (levels rise only on demonstrated
-performance, fall on failed spaced review), and the readiness gate with all four
-prose criteria. The module ends with named properties — `NeverDoneWithoutMastery`,
-`DiagnosticAfterContext`, `DoneReachable` — to check with TLC together with `TypeOK`.

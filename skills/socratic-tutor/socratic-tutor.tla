@@ -104,7 +104,8 @@ Intake ==
     /\ subskillsDrafted = TRUE
     /\ targetLevel \in {4, 5}
     /\ phase' = "context_scan"
-    /\ UNCHANGED <<levels, attempts, covered, researched, diagnosticDone>>
+    /\ UNCHANGED <<topic, targetLevel, goalStated, subskillsDrafted, levels,
+                   attempts, covered, researched, diagnosticDone>>
 
 \* --- Context scan: prior research exists in the current context -------------
 ScanFoundResearch ==
@@ -139,7 +140,8 @@ ReadyToStart ==
     /\ goalStated = TRUE
     /\ subskillsDrafted = TRUE
     /\ phase' = "diagnostic"
-    /\ UNCHANGED <<targetLevel, levels, attempts, covered, diagnosticDone>>
+    /\ UNCHANGED <<topic, targetLevel, goalStated, subskillsDrafted, levels,
+                   attempts, covered, researched, diagnosticDone>>
 
 NotReady ==
     /\ phase = "readiness"
@@ -218,7 +220,7 @@ Assess ==
     /\ covered = Subskills
     /\ phase' = "assess"
     /\ UNCHANGED <<topic, targetLevel, goalStated, subskillsDrafted, levels,
-                   attempts, researched, diagnosticDone>>
+                   attempts, covered, researched, diagnosticDone>>
 
 PassAssessment ==
     /\ phase = "assess"

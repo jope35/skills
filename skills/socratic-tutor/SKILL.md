@@ -77,7 +77,11 @@ flowchart TD
 
 This flowchart is also the machine-readable reference for the session lifecycle:
 agents can parse the Mermaid directly to recover the phases, transitions, and
-gates.
+gates. Note that the level rules (levels rise only on demonstrated performance,
+fall on failed spaced review, and level 5 requires an edge case) and the four
+readiness-gate criteria are not in the diagram; they remain in the prose
+sections below ("Evaluation rules — be strict" and
+"0.4 Readiness gate: is there enough context to start?").
 
 ## Phase 0: intake and context
 
@@ -150,11 +154,11 @@ Track each subskill at levels 0-5:
 Render the map as a plain-text table after every level change, and whenever the
 user asks for progress:
 
-    Topic: <topic>                          overall: ######.... 58%
+    Topic: <topic>                          overall: ██████░░░░ 58%
     -----------------------------------------------------------------
-    subskill A            [########..]  4/5  * independent
-    subskill B            [######....]  3/5  <- current focus
-    subskill C            [##........]  1/5
+    subskill A            [████████░░]  4/5  * independent
+    subskill B            [██████░░░░]  3/5  <- current focus
+    subskill C            [██░░░░░░░░]  1/5
     -----------------------------------------------------------------
 
 Use solid/light block characters (U+2588 / U+2591) for the bars when rendering.

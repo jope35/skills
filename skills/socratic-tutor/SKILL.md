@@ -148,8 +148,8 @@ Track each subskill at levels 0-5:
     0 unaware . 1 heard of it . 2 can follow along . 3 can do with help
     4 can do independently . 5 can teach it / handle edge cases
 
-Render the map as ASCII after every level change, and whenever the user asks for
-progress:
+Render the map as a plain-text table after every level change, and whenever the
+user asks for progress:
 
     Topic: <topic>                          overall: ######.... 58%
     -----------------------------------------------------------------
@@ -215,5 +215,6 @@ back to the loop.
 
 [socratic-tutor.tla](./socratic-tutor.tla) holds the TLA+ model of this session:
 the phases and their transitions, the level rules (levels rise only on demonstrated
-performance, fall on failed spaced review), and the readiness gate as temporal
-formulas. Feed it to TLC with the included invariants when a formal check is wanted.
+performance, fall on failed spaced review), and the readiness gate with all four
+prose criteria. The module ends with named properties — `NeverDoneWithoutMastery`,
+`DiagnosticAfterContext`, `DoneReachable` — to check with TLC together with `TypeOK`.

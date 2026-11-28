@@ -37,15 +37,15 @@ Installs to the current project by default; add `-g` for every project. Compatib
 
 ## Socratic Tutor
 
- [`skills/socratic-tutor/SKILL.md`](./skills/socratic-tutor/SKILL.md) — Take the user from their current level to genuine mastery of a topic by asking one Socratic question at a time, never lecturing first.
+[`skills/socratic-tutor/SKILL.md`](./skills/socratic-tutor/SKILL.md) — Take the user from their current level to genuine mastery of a topic by asking one Socratic question at a time, never lecturing first.
 
- **Triggers:** "teach me X", "tutor me", "quiz me", "drill me", "help me master X". Not for one-off "explain X" or "what is X" questions — those get a normal answer.
+**Triggers:** "teach me X", "tutor me", "quiz me", "drill me", "help me master X". Not for one-off "explain X" or "what is X" questions — those get a normal answer.
 
- **Intake and context:** before the first question, grill the user on the exact topic and the final goal (target level 4/5 or 5/5), scan the working directory and conversation for prior research, and search the web (search MCP server first, built-in search as fallback) when none exists. A readiness gate checks that topic, goal, and context are pinned before the diagnostic starts.
+**Intake and context:** before the first question, grill the user on the exact topic and the final goal (target level 4/5 or 5/5), scan the working directory and conversation for prior research, and search the web (search MCP server first, built-in search as fallback) when none exists. A readiness gate checks that topic, goal, subskills, and context are pinned before the diagnostic starts.
 
- **Session:** 3-5 diagnostic questions place the starting level per subskill, then a skill map tracks each subskill at levels 0-5 (`█`/`░` bars). The teaching loop asks one question at a time, re-tests after failures instead of giving answers, and interleaves unannounced spaced review that lowers levels on failure. Levels rise only on demonstrated performance across 2+ independent checks. The course ends with a final mixed assessment once every subskill reaches the target level.
+**Session:** 3-5 diagnostic questions place the starting level per subskill, then a skill map tracks each subskill at levels 0-5 (`█`/`░` bars). The teaching loop asks one question at a time, re-tests after failures instead of giving answers, and interleaves unannounced spaced review that lowers levels on failure. Levels rise only on demonstrated performance across 2+ independent checks. The course ends with a final mixed assessment once every subskill reaches the target level.
 
- **Guides:** a Graphviz flowchart for humans in the SKILL.md, and a TLA+ state machine in [`skills/socratic-tutor/socratic-tutor.tla`](./skills/socratic-tutor/socratic-tutor.tla) for machines. "save state" / "resume from:" carry the session across conversations.
+**Guides:** a Graphviz flowchart for humans in the SKILL.md, and a TLA+ state machine in [`skills/socratic-tutor/socratic-tutor.tla`](./skills/socratic-tutor/socratic-tutor.tla) for machines. "save state" / "resume from:" carry the session across conversations.
 
 ## Web Research
 

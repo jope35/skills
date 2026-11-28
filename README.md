@@ -45,7 +45,7 @@ Installs to the current project by default; add `-g` for every project. Compatib
 
 **Session:** 3-5 diagnostic questions place the starting level per subskill, then a skill map tracks each subskill at levels 0-5 (`█`/`░` bars). The teaching loop asks one question at a time, re-tests after failures instead of giving answers, and interleaves unannounced spaced review that lowers levels on failure. Levels rise only on demonstrated performance across 2+ independent checks. The course ends with a final mixed assessment once every subskill reaches the target level.
 
-**Guides:** a Graphviz flowchart for humans in the SKILL.md, and a TLA+ state machine in [`skills/socratic-tutor/socratic-tutor.tla`](./skills/socratic-tutor/socratic-tutor.tla) for machines. "save state" / "resume from:" carry the session across conversations.
+**Guides:** a Mermaid flowchart in the SKILL.md — renders on GitHub and is parseable by agents. "save state" / "resume from:" carry the session across conversations.
 
 ## Web Research
 
@@ -77,7 +77,7 @@ Adapted from the web research example in [langchain-ai/deepagents `libs/code`](h
 
 ```
 skills/
-├── socratic-tutor/    # SKILL.md, socratic-tutor.tla
+├── socratic-tutor/    # SKILL.md
 ├── validate-plan/     # SKILL.md
 └── web-research/      # SKILL.md, LICENSE
 ```
